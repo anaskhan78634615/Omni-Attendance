@@ -1,1 +1,1 @@
-Replace app.js, index.html, style.css and sw.js in existing project. Keep config.js and all other existing files. Menu now toggles on all screen sizes, closes on selection/outside/Escape, and supports hover, active and keyboard focus feedback. Browser/Firebase testing not performed.
+Replace app.js, index.html, style.css and sw.js. Keep your existing config.js and all other project files. Header title moved right with original typography; menu icons added; sync warnings retained.
