@@ -8,3 +8,7 @@
 
 /* Right-aligned title; retain original responsive title typography. */
 header #appTitle{margin-left:auto;order:2}header #sync{margin-left:0;order:1}header #sync:empty{display:none}
+
+/* Native date picker contrast in both themes. */
+input[type="date"], input[type="datetime-local"], input[type="month"], input[type="week"] { color-scheme: light; }
+body.dark input[type="date"], body.dark input[type="datetime-local"], body.dark input[type="month"], body.dark input[type="week"] { color-scheme: dark; }
