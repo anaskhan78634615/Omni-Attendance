@@ -9,3 +9,6 @@ Create schools and classes, then batches and subjects, topics and students. Sele
 
 ## Limitations
 Prototype uses one Firestore document, with 1 MiB limit and last-write-wins conflicts; use one device at a time, and migrate to per-record collections before scaling. No bulk student import, multi-batch membership, delete/archive, native XLSX, or calendar yet. School reports use current student school. Cloud credentials and live/offline browser tests are not included. Backup is unencrypted JSON; keep it private. Obtain appropriate permissions for student data and collect only necessary information.
+
+## Configuration update
+This package requires configuration and does not fall back to local demo. Open config.js, fill the blank Firebase web config values and adminUID, then save. The measurementId is optional. The existing Firebase integration uses institutes/{uid}; the supplied firestore.rules restrict access to that document only. Replace the UID placeholder and publish if you want the narrower rules. Test with fictional data, including denied access from an unauthorized account. Never put passwords or service-account keys in source code. Do not clear browser data while writes are pending.
