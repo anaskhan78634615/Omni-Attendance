@@ -1,1 +1,1 @@
-Copy app.js, index.html, style.css and sw.js over your existing deployed project. Keep your configured config.js unchanged. Commit and push. Close all old app tabs and reopen after deployment to activate the new service worker. Browser and live Firebase tests are pending.
+Replace app.js, index.html, style.css and sw.js in existing project. Keep config.js and all other existing files. Menu now toggles on all screen sizes, closes on selection/outside/Escape, and supports hover, active and keyboard focus feedback. Browser/Firebase testing not performed.
