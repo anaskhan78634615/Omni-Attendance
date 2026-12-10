@@ -1,0 +1,1 @@
+Copy app.js, index.html, style.css and sw.js over your existing deployed project. Keep your configured config.js unchanged. Commit and push. Close all old app tabs and reopen after deployment to activate the new service worker. Browser and live Firebase tests are pending.
