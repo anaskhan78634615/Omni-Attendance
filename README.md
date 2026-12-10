@@ -12,3 +12,5 @@ Prototype uses one Firestore document, with 1 MiB limit and last-write-wins conf
 
 ## Configuration update
 This package requires configuration and does not fall back to local demo. Open config.js, fill the blank Firebase web config values and adminUID, then save. The measurementId is optional. The existing Firebase integration uses institutes/{uid}; the supplied firestore.rules restrict access to that document only. Replace the UID placeholder and publish if you want the narrower rules. Test with fictional data, including denied access from an unauthorized account. Never put passwords or service-account keys in source code. Do not clear browser data while writes are pending.
+
+V2.1: Global subjects; duplicate names merged on load, references remapped, topic class inherited from legacy subject. Migration persists on next save. Back up first; retain config.js and rules. Legacy topics without class remain usable across classes until edited.
