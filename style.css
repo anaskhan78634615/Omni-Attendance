@@ -57,3 +57,16 @@ button.delete-schedule{background:#dc2626;color:#fff}button.delete-schedule:hove
  .schedule-table td{grid-template-columns:minmax(78px,32%) minmax(0,1fr);gap:8px}
  .schedule-actions button{font-size:14px;padding:8px}
 }
+
+/* Class Schedule school multi-select */
+#schedule .schedule-school-field{display:grid;gap:5px;font-size:13px;min-width:0;width:190px;max-width:100%}
+#schedule #scheduleSchoolPicker summary{display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;list-style:none;padding:10px;border:1px solid #cbd5e1;border-radius:8px;background:white;color:#172033;font-size:15px;min-height:42px}
+#schedule #scheduleSchoolPicker summary::-webkit-details-marker{display:none}
+#schedule #scheduleSchoolPicker summary:after{content:"⌄";flex:none}
+#schedule #scheduleSchoolPicker[open] summary:after{content:"⌃"}
+#schedule #scheduleSchoolSummary{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#schedule .schedule-school-options{display:grid;gap:8px;padding:8px;border:1px solid #cbd5e1;border-radius:8px;margin-top:4px;max-height:240px;overflow:auto}
+#schedule .schedule-school-options label{display:flex;align-items:center;gap:8px;overflow-wrap:anywhere}
+#schedule .schedule-school-options input{width:auto;flex:none;accent-color:#2563eb}
+body.dark #schedule #scheduleSchoolPicker summary,body.dark #schedule .schedule-school-options{background:#111827;color:#e5e7eb;border-color:#475569}
+@media(max-width:480px){#schedule .schedule-school-field{width:100%}}
