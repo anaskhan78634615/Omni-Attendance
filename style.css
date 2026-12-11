@@ -13,3 +13,5 @@ header #appTitle{margin-left:auto;order:2}header #sync{margin-left:0;order:1}hea
 input[type="date"], input[type="datetime-local"], input[type="month"], input[type="week"] { color-scheme: light; }
 body.dark input[type="date"], body.dark input[type="datetime-local"], body.dark input[type="month"], body.dark input[type="week"] { color-scheme: dark; }
 .weekdays{border:1px solid #64748b;border-radius:8px;display:flex;flex-wrap:wrap;gap:8px;padding:10px}.weekdays label{display:inline-flex;align-items:center;gap:5px;cursor:pointer}.weekdays input{width:auto;accent-color:#2563eb}.weekdays span{padding:6px}.weekdays input:checked+span{background:#2563eb;color:white;border-radius:5px}
+
+button.delete-schedule{background:#dc2626;color:#fff}button.delete-schedule:hover{background:#b91c1c}
