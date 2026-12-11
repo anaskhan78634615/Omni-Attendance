@@ -47,3 +47,14 @@ export function upsertSchedule(data,fields,editId,newId,date){
  if(validate(next,v.id))throw Error('Teacher or class/batch schedule conflict');
  return next;
 }
+
+// Master timetable is independent of occurrence dates and historical versions.
+export function weeklyMaster(data,asOf){
+ return data.schedules.filter(s=>!s.deletedOn&&(!s.to||s.to>=asOf)).flatMap(s=>[...new Set((s.days||[]).map(Number))].filter(w=>Number.isInteger(w)&&w>=0&&w<=6).map(w=>({...s,weekday:w,status:'Active',master:true}))).sort((a,b)=>((a.weekday+6)%7)-((b.weekday+6)%7)||a.start.localeCompare(b.start));
+}
+// Resolve a real occurrence only when a dated action is requested.
+export function masterOccurrence(data,row,asOf){
+ const start=row.from&&row.from>asOf?row.from:asOf;
+ for(let n=0;n<7;n++){const date=day(start,n);if(weekday(date)!==row.weekday)continue;return range(data,date,date).find(x=>x.id===row.id&&x.originalDate===date)||null;}
+ return null;
+}
