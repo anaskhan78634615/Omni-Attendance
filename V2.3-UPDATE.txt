@@ -1,0 +1,1 @@
+V2.3: Weekly schedules without date or room inputs. New schedules start today; edits and deactivation take effect tomorrow. Existing finite schedules retain original dates until edited. Recurring conflicts are checked at template level, even on holidays. Keep existing config.js and firestore.rules. Back up before deployment. Live browser/Firebase tests pending.
