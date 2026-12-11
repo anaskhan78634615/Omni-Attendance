@@ -58,3 +58,19 @@ export function masterOccurrence(data,row,asOf){
  for(let n=0;n<7;n++){const date=day(start,n);if(weekday(date)!==row.weekday)continue;return range(data,date,date).find(x=>x.id===row.id&&x.originalDate===date)||null;}
  return null;
 }
+
+// Dashboard: use the current weekly master for today, preserving dated overrides.
+export function todaySchedule(data,date){
+ const dated=range(data,date,date), out=new Map(dated.map(x=>[x.key,x]));
+ const active=new Map(weeklyMaster(data,date).filter(x=>x.weekday===weekday(date)).map(x=>[x.id,x]));
+ for(const x of dated){
+  if(x.originalDate===date&&!active.has(x.id)&&x.status!=='Completed'&&!data.exceptions.some(e=>e.key===x.key))out.delete(x.key);
+ }
+ for(const s of active.values()){
+  const key=s.id+'@'+date;
+  if(out.get(key)?.status==='Completed')continue;
+  const x=occurrence(data,s,date);
+  if(x.date===date)out.set(key,x);else out.delete(key);
+ }
+ return [...out.values()].sort((a,b)=>a.start.localeCompare(b.start));
+}
