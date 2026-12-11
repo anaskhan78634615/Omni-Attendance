@@ -12,8 +12,12 @@ const opts=(k,v='',all=false,filter=()=>true)=>`<option value="">${all?'All':'Se
 const field=(label,html)=>`<label>${label}${html}</label>`;
 const select=(id,k,v='',all=false,filter)=>`<select id="${id}" name="${id}">${opts(k,v,all,filter)}</select>`;
 const displayDate=v=>/^\d{4}-\d{2}-\d{2}$/.test(v||'')?v.split('-').reverse().join('-'):String(v??'');
-const dateInput=(id,v='',required=true)=>`<span class="date-wrap"><input ${required?`name="${id}"`:""} id="${id}" type="date" value="${esc(v)}" ${required?'required':''}><span class="date-display" aria-hidden="true">${esc(displayDate(v)||'DD-MM-YYYY')}</span></span>`;
+const dateInput=(id,v='',required=true)=>`<span class="date-wrap"><input ${required?`name="${id}"`:""} id="${id}" type="date" value="${esc(v)}" ${required?'required':''}><span class="date-display" aria-hidden="true">${esc(displayDate(v)||'DD-MM-YYYY')}</span><svg class="omni-date-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4m8-4v4M4 10h16"/></svg></span>`;
 function syncDates(){main.querySelectorAll('.date-wrap input').forEach(el=>{const text=displayDate(el.value)||'DD-MM-YYYY';if(el.nextElementSibling.textContent!==text)el.nextElementSibling.textContent=text;});}
+const dateIconStyle=document.createElement('style');
+dateIconStyle.textContent=`.date-wrap{position:relative}.date-wrap input[type=date]{padding-right:38px;cursor:pointer}.date-wrap .omni-date-icon{position:absolute;right:12px;top:50%;transform:translateY(-50%);width:17px;height:17px;pointer-events:none;color:#111827;z-index:1}.dark .date-wrap .omni-date-icon{color:#fff}.date-wrap input[type=date]::-webkit-calendar-picker-indicator{opacity:0;position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;cursor:pointer}`;
+document.head.append(dateIconStyle);
+main.addEventListener('click',e=>{const el=e.target.closest('input[type="date"]');if(!el||!el.closest('.date-wrap'))return;if(typeof el.showPicker==='function'){try{el.showPicker()}catch{ /* Native input remains available. */ }}});
 main.addEventListener('input',syncDates);main.addEventListener('change',()=>queueMicrotask(syncDates));
 new MutationObserver(syncDates).observe(main,{childList:true,subtree:true});
 const input=(id,v='',type='text')=>type==='date'?dateInput(id,v):`<input name="${id}" id="${id}" type="${type}" value="${esc(v)}" required>`;
