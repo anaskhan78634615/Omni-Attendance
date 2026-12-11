@@ -20,3 +20,40 @@ button.delete-schedule{background:#dc2626;color:#fff}button.delete-schedule:hove
 @media screen and (max-width:1000px){.schedule-table{background:transparent!important;padding:0;overflow:visible}.schedule-table table,.schedule-table tbody,.schedule-table tr,.schedule-table td{display:block;width:100%}.schedule-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.schedule-table tr{background:white;border-radius:12px;padding:12px;margin-bottom:12px}.dark .schedule-table tr{background:#1f2937}.schedule-table td{display:grid;grid-template-columns:minmax(90px,35%) minmax(0,1fr);gap:10px;padding:8px 0}.schedule-table td:before{content:attr(data-label);font-weight:600}.schedule-table td:last-child{border:0}.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(135px,100%),1fr));align-items:end}.filters button{margin:0}}
 
 .date-wrap{position:relative;display:block;min-width:0}.date-wrap input[type=date]{width:100%;min-width:145px;color:transparent!important}.date-wrap input[type=date]::-webkit-datetime-edit{opacity:0}.date-display{position:absolute;left:11px;top:50%;transform:translateY(-50%);pointer-events:none;white-space:nowrap;font-size:15px}.date-wrap input::-webkit-calendar-picker-indicator{cursor:pointer;opacity:1}
+
+/* Responsive layout: preserve desktop styling and native controls. */
+@media screen {
+ main,section,form,.filters,.grid,fieldset,label{min-width:0;max-width:100%}
+ main{width:100%;max-width:1300px}
+ section{overflow-x:auto;overscroll-behavior-x:contain}
+ form>label,.filters>label{min-width:0;max-width:100%}
+ form>label>input,form>label>select,.filters>label>select{min-width:0;max-width:100%}
+ fieldset{margin-inline:0}
+ td,th{overflow-wrap:anywhere}
+ #nav{max-width:100%;overscroll-behavior:contain}
+ #nav .menu-action{min-width:0}
+ #settingsChevron{width:18px;height:18px;flex:0 0 18px}
+ .date-wrap input[type=date]{min-width:0;min-height:44px}
+ .schedule-actions{min-width:0}
+ .schedule-actions button{max-width:100%;white-space:normal}
+}
+@media screen and (max-width:1000px){
+ form:not(#login),.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));align-items:end}
+ form>label>input:not([type=checkbox]):not([type=radio]),form>label>select,.filters>label>input,.filters>label>select{width:100%}
+ form>fieldset{grid-column:1/-1}
+ #teacher .teacher-subject-field{width:100%!important}
+ form>button,.filters>button{margin:0;min-height:44px}
+ main>section:not(.schedule-table) table{min-width:520px}
+ .schedule-table td{grid-template-columns:minmax(85px,35%) minmax(0,1fr)}
+}
+@media screen and (max-width:480px){
+ header{padding:8px 12px;gap:8px}header #appTitle{font-size:17px;white-space:nowrap}header #sync{font-size:10px;min-width:0;overflow-wrap:anywhere}
+ main{padding:10px}section{padding:12px}h1{font-size:21px}h2{font-size:19px}
+ form:not(#login),.filters{grid-template-columns:minmax(0,1fr)}
+ input:not([type=checkbox]):not([type=radio]),select{font-size:16px;min-height:44px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .auth-screen main{padding:12px}.login-card{padding:20px}
+ .weekdays{gap:4px}.weekdays label{min-height:40px}
+ .schedule-table td{grid-template-columns:minmax(78px,32%) minmax(0,1fr);gap:8px}
+ .schedule-actions button{font-size:14px;padding:8px}
+}
